@@ -10,7 +10,7 @@ check_tools() {
         need "$t"
     done
 
-    [ -f "$CORE_SRC" ] || [ -f "${CORE_SRC}.tar.gz" ] || die "OpenCode core binary not found: $CORE_SRC (or ${CORE_SRC}.tar.gz)"
+    [ -f "$CORE_SRC" ] || [ -f "${CORE_SRC}.tar.xz" ] || [ -f "${CORE_SRC}.tar.gz" ] || die "OpenCode core binary not found: $CORE_SRC (or ${CORE_SRC}.tar.{xz,gz})"
     [ -f "$CERTS_DIR/ca-certificates.crt" ] || die "CA bundle not found: $CERTS_DIR/ca-certificates.crt"
     [ -f "$SEED_DIR/AGENTS.md" ]            || die "Seed AGENTS.md not found: $SEED_DIR/AGENTS.md"
     [ -f "$TOOLS_SRC_DIR/rish" ]            || die "Shizuku rish script not found: $TOOLS_SRC_DIR/rish"

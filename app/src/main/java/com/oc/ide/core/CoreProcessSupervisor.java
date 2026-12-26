@@ -97,6 +97,18 @@ public final class CoreProcessSupervisor {
                     attempt = 0;
                 }
                 CoreRuntimeState.serverUrl = null;
+                boolean gracefulReload = (code == 0 || code == 143);
+                if (gracefulReload) {
+                    attempt = 0;
+                    CoreRuntimeState.restarting = true;
+                    CoreRuntimeState.lastError = "OpenCode reloading…";
+                    Log.i(TAG, "OpenCode graceful exit (code " + code + "); relaunching with updated config");
+                    CoreLogWriter.writeLine(log, "OpenCode graceful exit (code " + code + "); reloading");
+                    CoreLogWriter.closeQuietly(log);
+                    log = null;
+                    sleepInterruptible(400);
+                    continue;
+                }
                 attempt++;
                 String tail = getLastLinesFromLog(appContext.getFilesDir(), 15);
                 if (attempt > CoreRestartPolicy.MAX_RESTARTS) {

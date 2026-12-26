@@ -96,7 +96,7 @@ public final class RuntimeManager {
         EnvInstallScheduler.schedule(this, envInstallStarted);
     }
 
-    /** Direct native Bionic command to boot OpenCode v2.6.1 server + daemon. */
+    /** Direct native Bionic command to boot OpenCode v2.6.7 server + daemon. */
     public String[] coreCommand() {
         File core = new File(getBinDir(), RuntimePaths.CORE_NAME);
         if (!core.isFile()) {
@@ -107,10 +107,33 @@ public final class RuntimeManager {
         cmd.add("serve");
         cmd.add("--service");
         cmd.add("--hostname");
-        cmd.add("127.0.0.1");
+        cmd.add(resolveServiceHostname());
         cmd.add("--port");
         cmd.add(String.valueOf(getHttpsPort()));
         return cmd.toArray(new String[0]);
+    }
+
+    private String resolveServiceHostname() {
+        File svcFile = new File(getOcConfigDir(), "service-stable.json");
+        if (svcFile.isFile() && svcFile.length() > 0) {
+            try (java.io.FileInputStream fis = new java.io.FileInputStream(svcFile)) {
+                String raw = com.oc.ide.util.IoUtil.readAll(fis, "UTF-8").trim();
+                if (!raw.isEmpty()) {
+                    org.json.JSONObject svc = new org.json.JSONObject(raw);
+                    String host = svc.optString("hostname", "").trim();
+                    if (!host.isEmpty()) {
+                        if ("127.0.0.1".equals(host) || "localhost".equals(host)
+                                || "0.0.0.0".equals(host) || "::".equals(host) || "::1".equals(host)) {
+                            return host;
+                        }
+                        // Bind wildcard so both Android loopback WebView (127.0.0.1) and LAN/Tailscale stay reachable.
+                        return "0.0.0.0";
+                    }
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        return "127.0.0.1";
     }
 
     public void applyEnvironment(ProcessBuilder pb) {

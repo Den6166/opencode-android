@@ -50,14 +50,28 @@ public final class OnboardingSeeder {
             } catch (Throwable ignored) {
             }
 
-            // 1. Seed deterministic service-stable.json so `opencode serve --service`
-            //    uses our exact serverPassword AND CLI commands (`opencode reload`) auto-connect.
+            // 1. Seed/merge deterministic service-stable.json so `opencode serve --service`
+            //    uses our exact serverPassword AND CLI commands (`opencode reload`, `pair --remote`,
+            //    `service set hostname/cors/env`) preserve user settings across restarts.
             if (serverPassword != null && !serverPassword.isEmpty()) {
+                File serviceFile = new File(ocConfigDir, "service-stable.json");
                 JSONObject svc = new JSONObject();
-                svc.put("hostname", "127.0.0.1");
+                if (serviceFile.isFile() && serviceFile.length() > 0) {
+                    try (FileInputStream fis = new FileInputStream(serviceFile)) {
+                        String existing = IoUtil.readAll(fis, "UTF-8").trim();
+                        if (!existing.isEmpty()) {
+                            svc = new JSONObject(existing);
+                        }
+                    } catch (Exception ignored) {
+                        svc = new JSONObject();
+                    }
+                }
+                if (svc.optString("hostname", "").trim().isEmpty()) {
+                    svc.put("hostname", "127.0.0.1");
+                }
                 svc.put("port", port);
                 svc.put("password", serverPassword);
-                AtomicFileWriter.writeText(new File(ocConfigDir, "service-stable.json"), svc.toString(2) + "\n");
+                AtomicFileWriter.writeText(serviceFile, svc.toString(2) + "\n");
             }
 
             // 2. Seed bundled Android AGENTS.md into ~/.config/opencode/AGENTS.md
