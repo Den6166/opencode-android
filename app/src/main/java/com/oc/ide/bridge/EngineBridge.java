@@ -1010,9 +1010,10 @@ public final class EngineBridge {
             try (FileInputStream fis = new FileInputStream(f)) {
                 String txt = IoUtil.readAll(fis, "UTF-8").trim();
                 if (!txt.isEmpty()) {
-                    return new JSONObject(txt);
+                    return com.oc.ide.util.JsoncUtil.parseObject(txt);
                 }
-            } catch (Exception ignored) {
+            } catch (Exception e) {
+                Log.w(TAG, "readJsonObject failed for " + f.getName() + ": " + e.getMessage());
             }
         }
         return new JSONObject();

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "anthropic/claude-sonnet-4-5",
+  "instructions": [
+    "/data/user/0/com.oc.ide/files/.config/opencode/AGENTS.md",
+    "/data/user/0/com.oc.ide/files/.config/opencode/rules/*.md"
+  ],
+  "skills": {
+    "paths": [
+      "/data/user/0/com.oc.ide/files/.config/opencode/skills"
+    ]
+  },
+  "providers": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (Local)",
+      "options": {
+        "baseURL": "http://127.0.0.1:11434/v1"
+      },
+      "models": {
+        "qwen2.5-coder:7b": {
+          "name": "Qwen 2.5 Coder 7B"
+        }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "example-local": {
+        "type": "local",
+        "command": [
+          "/data/user/0/com.oc.ide/files/usr/bin/node",
+          "/storage/emulated/0/Documents/OpenCode/my-mcp-server/index.js"
+        ],
+        "environment": {
+          "HOME": "/data/user/0/com.oc.ide/files",
+          "PREFIX": "/data/user/0/com.oc.ide/files/usr",
+          "TMPDIR": "/data/user/0/com.oc.ide/files/usr/tmp"
+        },
+        "disabled": true
+      },
+      "example-remote": {
+        "type": "remote",
+        "url": "https://example.com/mcp",
+        "headers": {
+          "Authorization": "Bearer YOUR_TOKEN"
+        },
+        "disabled": true
+      }
+    }
+  },
+  "permissions": [
+    {
+      "permission": "opencode_api",
+      "pattern": "*",
+      "action": "ask"
+    }
+  ]
+}

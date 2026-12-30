@@ -6,6 +6,7 @@ import android.util.Log;
 
 import com.oc.ide.util.AtomicFileWriter;
 import com.oc.ide.util.IoUtil;
+import com.oc.ide.util.JsoncUtil;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -118,9 +119,11 @@ public final class OnboardingSeeder {
                 try (FileInputStream fis = new FileInputStream(cfgFile)) {
                     String txt = IoUtil.readAll(fis, "UTF-8").trim();
                     if (!txt.isEmpty()) {
-                        root = new JSONObject(txt);
+                        root = JsoncUtil.parseObject(txt);
                     }
-                } catch (Exception ignored) {
+                } catch (Exception e) {
+                    Log.w(TAG, "Refusing to overwrite unparseable opencode.json: " + e.getMessage());
+                    return;
                 }
             }
             boolean dirty = false;

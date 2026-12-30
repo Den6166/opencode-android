@@ -120,11 +120,11 @@
     {
       "name": "github",
       "displayName": "GitHub",
-      "version": "2.1.1-android",
+      "version": "2.1.2-android",
       "description": "91 native ARM64 GitHub MCP tools (repos, PRs, code review, issues, Actions CI/CD logs, code search & security) + Bionic Git/GH OAuth bridge — 100% local on Android without Docker.",
       "descriptionEs": "91 herramientas MCP nativas ARM64 de GitHub (repositorios, PRs, revision de codigo, issues, logs de Actions CI/CD, busqueda y seguridad) + puente OAuth para Git/GH en Android sin Docker.",
       "descriptionAr": "91 أداة MCP أصلية لمعمارية ARM64 لمنصة GitHub (المستودعات، طلبات السحب PR، مراجعة الكود، المشكلات وسجلات Actions) مع ربط OAuth محلي بدون Docker.",
-      "archiveUrl": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/github/github.zip?v=2.1.1"
+      "archiveUrl": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/github/github.zip?v=2.1.2"
     },
     {
       "name": "agy-adb-bridge",
@@ -147,11 +147,11 @@
     {
       "name": "android-cli-plugin",
       "displayName": "Android CLI & SDK Skills",
-      "version": "1.0.16625373-android",
+      "version": "1.0.16625374-android",
       "description": "On-device Android CLI (`android` bridge + Shizuku `rish`), official skills & Android Knowledge Base adapted for ARM64.",
       "descriptionEs": "Puente Android CLI en el dispositivo (`android` + Shizuku `rish`), habilidades oficiales y base de conocimiento Android adaptadas a ARM64.",
       "descriptionAr": "جسر Android CLI على الجهاز مع أدوات Shizuku rish ومهارات وقاعدة معرفة تطوير أندرويد الرسمية المكيّفة لمعمارية ARM64.",
-      "archiveUrl": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/android-cli-plugin/android-cli-plugin.zip?v=1.0.16625373"
+      "archiveUrl": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/android-cli-plugin/android-cli-plugin.zip?v=1.0.16625374"
     },
     {
       "name": "science",
